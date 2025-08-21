@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music | Jakob's Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a href="#maincontent" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="logo">
+      <img src="musiclogo.png" alt="Jakob's Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="contrastToggle">Toggle High Contrast</button>
+  </header>
+
+  <main id="maincontent">
+    <h2 class="section-title">Music Projects</h2>
+
+    <!-- Track 1 -->
+    <div class="track">
+      <h2>Test Beat 1</h2>
+      <h3>Samples "The Supremes - You Can't Hurry Love" (1966)</h3>
+      <div class="audio-player">
+        <button class="play-btn">▶</button>
+        <input type="range" class="progress" value="0" />
+        <span class="time">0:00</span>
+        <div class="volume-container">
+          <label for="volume">🔊</label>
+          <input type="range" class="volume" min="0" max="100" value="80" />
+        </div>
+      </div>
+      <audio class="audio">
+        <source src="Beat1.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <!-- Track 2 -->
+    <div class="track">
+      <h2>Test Beat 2</h2>
+     
+      <div class="audio-player">
+        <button class="play-btn">▶</button>
+        <input type="range" class="progress" value="0" />
+        <span class="time">0:00</span>
+        <div class="volume-container">
+          <label for="volume">🔊</label>
+          <input type="range" class="volume" min="0" max="100" value="80" />
+        </div>
+      </div>
+      <audio class="audio">
+        <source src="Beat2.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <!-- Track 3 -->
+    <div class="track">
+      <h2>Retro Groove</h2>
+      <h3>Funky bass-driven beat</h3>
+      <div class="audio-player">
+        <button class="play-btn">▶</button>
+        <input type="range" class="progress" value="0" />
+        <span class="time">0:00</span>
+        <div class="volume-container">
+          <label for="volume">🔊</label>
+          <input type="range" class="volume" min="0" max="100" value="80" />
+        </div>
+      </div>
+      <audio class="audio">
+        <source src="Beat3.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <!-- Track 4 -->
+    <div class="track">
+      <h2>Dark Trap</h2>
+      <h3>Hard-hitting 808s</h3>
+      <div class="audio-player">
+        <button class="play-btn">▶</button>
+        <input type="range" class="progress" value="0" />
+        <span class="time">0:00</span>
+        <div class="volume-container">
+          <label for="volume">🔊</label>
+          <input type="range" class="volume" min="0" max="100" value="80" />
+        </div>
+      </div>
+      <audio class="audio">
+        <source src="Beat4.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+
+    <!-- Track 5 -->
+    <div class="track">
+      <h2>Experimental Soundscape</h2>
+      <h3>Ambient textures and synths</h3>
+      <div class="audio-player">
+        <button class="play-btn">▶</button>
+        <input type="range" class="progress" value="0" />
+        <span class="time">0:00</span>
+        <div class="volume-container">
+          <label for="volume">🔊</label>
+          <input type="range" class="volume" min="0" max="100" value="80" />
+        </div>
+      </div>
+      <audio class="audio">
+        <source src="Beat5.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Jakob Cruz Zambara. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // High contrast toggle
+    document.getElementById("contrastToggle").addEventListener("click", function() {
+      document.body.classList.toggle("high-contrast");
+    });
+
+    // Custom Audio Player
+    document.querySelectorAll('.track').forEach(track => {
+      const audio = track.querySelector('.audio');
+      const playBtn = track.querySelector('.play-btn');
+      const progress = track.querySelector('.progress');
+      const time = track.querySelector('.time');
+      const volume = track.querySelector('.volume');
+
+      // Play / Pause button
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          // Pause all other audios first
+          document.querySelectorAll('.audio').forEach(a => {
+            if (!a.paused) a.pause();
+          });
+          document.querySelectorAll('.play-btn').forEach(btn => btn.textContent = '▶');
+
+          audio.play();
+          playBtn.textContent = '⏸';
+        } else {
+          audio.pause();
+          playBtn.textContent = '▶';
+        }
+      });
+
+      // Update progress bar + time
+      audio.addEventListener('timeupdate', () => {
+        progress.value = (audio.currentTime / audio.duration) * 100 || 0;
+
+        let mins = Math.floor(audio.currentTime / 60);
+        let secs = Math.floor(audio.currentTime % 60);
+        if (secs < 10) secs = '0' + secs;
+        time.textContent = `${mins}:${secs}`;
+      });
+
+      // Seek with progress bar
+      progress.addEventListener('input', () => {
+        audio.currentTime = (progress.value / 100) * audio.duration;
+      });
+
+      // Volume control
+      volume.addEventListener('input', () => {
+        audio.volume = volume.value / 100;
+      });
+    });
+  </script>
+</body>
+</html>

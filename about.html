@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Jakob's Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a href="#maincontent" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="logo">
+      <img src="musiclogo.png" alt="Jakob's Logo">
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="music.html">Music</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="contrastToggle">Toggle High Contrast</button>
+  </header>
+
+  <main id="maincontent">
+    <h2 class="section-title">About Me</h2>
+    <div class="about-text">
+      <div class="video-wrapper">
+        <video controls>
+          <source src="video.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+      </div>
+      <p>Hello, I’m Jakob. This page shares a bit about me and my journey as a designer.</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Jakob Cruz Zambara. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("contrastToggle").addEventListener("click", function() {
+      document.body.classList.toggle("high-contrast");
+    });
+  </script>
+</body>
+</html>
